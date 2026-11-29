@@ -13,12 +13,10 @@ public class Livro {
     public Livro(String titulo, String autor, String isbn, int quantidadeTotal) {
         if (quantidadeTotal<0)
             throw  new IllegalArgumentException("A quantidade não pode ser menor que 0.");
-        if (titulo == null || titulo.isBlank())
-            throw new IllegalArgumentException("O campo titulo nao pode estar vazio.");
-        if (autor == null || autor.isBlank())
-            throw new IllegalArgumentException("O campo autor nao pode estar vazio.");
-        if (isbn == null || isbn.isBlank())
-            throw new IllegalArgumentException("O campo isbn nao pode estar vazio.");
+
+        validarTexto("Titulo",titulo);
+        validarTexto("autor", autor);
+        validarTexto("isbn", isbn);
 
         this.id = UUID.randomUUID();
         this.titulo = titulo;
@@ -44,6 +42,11 @@ public class Livro {
 
     }
 
+    private void validarTexto(String campo, String texto){
+        if (texto == null || texto.isBlank())
+            throw new IllegalArgumentException("O campo " + campo + " não pode ser vazio ou conter apenas espaços.");
+    }
+
     public UUID getId() {
         return id;
     }
@@ -53,8 +56,7 @@ public class Livro {
     }
 
     public void setTitulo(String titulo) {
-        if (titulo == null || titulo.isBlank())
-            throw new IllegalArgumentException("O titulo nao pode estar vazio.");
+        validarTexto("Titulo",titulo);
         this.titulo = titulo;
     }
 
@@ -63,8 +65,7 @@ public class Livro {
     }
 
     public void setAutor(String autor) {
-        if (autor == null || autor.isBlank())
-            throw new IllegalArgumentException("O campo autor nao pode estar vazio.");
+        validarTexto("Autor",autor);
         this.autor = autor;
     }
 
@@ -73,8 +74,7 @@ public class Livro {
     }
 
     public void setIsbn(String isbn) {
-        if (isbn == null || isbn.isBlank())
-            throw new IllegalArgumentException("O campo isbn nao pode estar vazio.");
+        validarTexto("ISBN",isbn);
         this.isbn = isbn;
     }
 

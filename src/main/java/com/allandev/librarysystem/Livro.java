@@ -14,9 +14,9 @@ public class Livro {
         if (quantidadeTotal < 0)
             throw new IllegalArgumentException("A quantidade não pode ser menor que 0.");
 
-        validarTexto("Título", titulo);
-        validarTexto("Autor", autor);
-        validarTexto("isbn", isbn);
+        Validador.texto("Título", titulo);
+        Validador.texto("Autor", autor);
+        Validador.texto("isbn", isbn);
 
         this.id = UUID.randomUUID();
         this.titulo = titulo;
@@ -42,10 +42,6 @@ public class Livro {
 
     }
 
-    private void validarTexto(String campo, String texto) {
-        if (texto == null || texto.isBlank())
-            throw new IllegalArgumentException("O campo " + campo + " não pode ser vazio ou conter apenas espaços.");
-    }
 
     public UUID getId() {
         return id;
@@ -56,7 +52,7 @@ public class Livro {
     }
 
     public void setTitulo(String titulo) {
-        validarTexto("Titulo", titulo);
+        Validador.texto("Titulo", titulo);
         this.titulo = titulo;
     }
 
@@ -65,7 +61,7 @@ public class Livro {
     }
 
     public void setAutor(String autor) {
-        validarTexto("Autor", autor);
+        Validador.texto("Autor", autor);
         this.autor = autor;
     }
 
@@ -74,7 +70,7 @@ public class Livro {
     }
 
     public void setIsbn(String isbn) {
-        validarTexto("ISBN", isbn);
+        Validador.texto("ISBN", isbn);
         this.isbn = isbn;
     }
 

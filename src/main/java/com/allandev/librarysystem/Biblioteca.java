@@ -8,7 +8,7 @@ public class Biblioteca {
     private List<Livro> livros;
     private List<Emprestimos> emprestimos;
 
-    public Biblioteca(){
+    public Biblioteca() {
         this.usuarios = new ArrayList<>();
         this.livros = new ArrayList<>();
         this.emprestimos = new ArrayList<>();
@@ -18,7 +18,7 @@ public class Biblioteca {
         if (usuario == null)
             throw new IllegalArgumentException("O usuário não pode ser nulo.");
         for (Usuario usuarioExistente : usuarios) {
-            if (usuario.getEmail().equalsIgnoreCase (usuarioExistente.getEmail()))
+            if (usuario.getEmail().equalsIgnoreCase(usuarioExistente.getEmail()))
                 throw new IllegalStateException("Já existe um usuario com esse email.");
         }
         this.usuarios.add(usuario);
@@ -28,7 +28,7 @@ public class Biblioteca {
         if (livro == null)
             throw new IllegalArgumentException("O livro não pode ser nulo.");
         for (Livro livroExistente : livros) {
-            if (livro.getIsbn().equals(livroExistente.getIsbn())){
+            if (livro.getIsbn().equals(livroExistente.getIsbn())) {
                 throw new IllegalStateException("Já existe esse ISBN cadastrado.");
             }
         }
@@ -46,7 +46,7 @@ public class Biblioteca {
         return emprestimo;
     }
 
-    public void devolverLivro(Emprestimos emprestimo){
+    public void devolverLivro(Emprestimos emprestimo) {
         if (emprestimo == null)
             throw new IllegalArgumentException("O emprestimo não pode ser nulo.");
         if (!emprestimos.contains(emprestimo))
@@ -54,7 +54,24 @@ public class Biblioteca {
         emprestimo.devolverLivro();
     }
 
+    public Livro buscarLivroPorIsbn(String isbn) {
+        Validador.texto("isbn", isbn);
+        for (Livro livro : livros) {
+            if (livro.getIsbn().equals(isbn))
+                return livro;
 
+        }
+        throw new IllegalArgumentException("Livro não encontrado no estoque.");
+    }
+
+    public Usuario buscarUsuarioPorEmail(String email){
+        Validador.email("email", email);
+        for (Usuario usuario : usuarios) {
+            if (usuario.getEmail().equalsIgnoreCase(email))
+                return usuario;
+        }
+        throw new IllegalArgumentException("Nenhum usuário cadastrado com esse e-mail.");
+    }
 
 }
 

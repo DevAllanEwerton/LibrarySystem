@@ -73,5 +73,14 @@ public class Biblioteca {
         throw new IllegalArgumentException("Nenhum usuário cadastrado com esse e-mail.");
     }
 
+    public List<Emprestimos> listarEmprestimosEmAberto(){
+        List<Emprestimos> emprestimosEmAberto = new ArrayList<>();
+        for (Emprestimos emprestimo : emprestimos) {
+            if (!emprestimo.getStatus().equals(StatusEmprestimo.DEVOLVIDO))
+                emprestimosEmAberto.add(emprestimo);
+        }
+        return emprestimosEmAberto;
+    }
+
 }
 

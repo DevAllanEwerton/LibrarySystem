@@ -47,10 +47,7 @@ public class Biblioteca {
     }
 
     public void devolverLivro(Emprestimos emprestimo) {
-        if (emprestimo == null)
-            throw new IllegalArgumentException("O emprestimo não pode ser nulo.");
-        if (!emprestimos.contains(emprestimo))
-            throw new IllegalArgumentException("Empréstimo não encontrado.");
+        validarEmprestimo(emprestimo);
         emprestimo.devolverLivro();
     }
 
@@ -64,7 +61,7 @@ public class Biblioteca {
         throw new IllegalArgumentException("Livro não encontrado no estoque.");
     }
 
-    public Usuario buscarUsuarioPorEmail(String email){
+    public Usuario buscarUsuarioPorEmail(String email) {
         Validador.email("email", email);
         for (Usuario usuario : usuarios) {
             if (usuario.getEmail().equalsIgnoreCase(email))
@@ -73,13 +70,26 @@ public class Biblioteca {
         throw new IllegalArgumentException("Nenhum usuário cadastrado com esse e-mail.");
     }
 
-    public List<Emprestimos> listarEmprestimosEmAberto(){
+    public List<Emprestimos> listarEmprestimosEmAberto() {
         List<Emprestimos> emprestimosEmAberto = new ArrayList<>();
         for (Emprestimos emprestimo : emprestimos) {
             if (!emprestimo.getStatus().equals(StatusEmprestimo.DEVOLVIDO))
                 emprestimosEmAberto.add(emprestimo);
         }
         return emprestimosEmAberto;
+    }
+
+    public void renovarEmprestimo(Emprestimos emprestimo) {
+        validarEmprestimo(emprestimo);
+        emprestimo.renovarEmprestimo();
+
+    }
+
+    private void validarEmprestimo(Emprestimos emprestimo) {
+        if (emprestimo == null)
+            throw new IllegalArgumentException("O emprestimo não pode ser nulo.");
+        if (!emprestimos.contains(emprestimo))
+            throw new IllegalArgumentException("Empréstimo não encontrado.");
     }
 
 }

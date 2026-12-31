@@ -10,6 +10,8 @@ public class Livro {
     private int quantidadeTotal;
     private int quantidadeDisponivel;
 
+
+
     public Livro(String titulo, String autor, String isbn, int quantidadeTotal) {
         if (quantidadeTotal < 0)
             throw new IllegalArgumentException("A quantidade não pode ser menor que 0.");
@@ -51,27 +53,16 @@ public class Livro {
         return titulo;
     }
 
-    public void setTitulo(String titulo) {
-        Validador.texto("Titulo", titulo);
-        this.titulo = titulo;
-    }
-
     public String getAutor() {
         return autor;
-    }
-
-    public void setAutor(String autor) {
-        Validador.texto("Autor", autor);
-        this.autor = autor;
     }
 
     public String getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(String isbn) {
-        Validador.texto("ISBN", isbn);
-        this.isbn = isbn;
+    public int getQuantidadeDisponivel() {
+        return quantidadeDisponivel;
     }
 
     public int getQuantidadeTotal() {
@@ -91,8 +82,30 @@ public class Livro {
         this.quantidadeDisponivel = quantidadeTotal - quantidadeEmprestada;
     }
 
-    public int getQuantidadeDisponivel() {
-        return quantidadeDisponivel;
+    public void setIsbn(String isbn) {
+        Validador.texto("ISBN", isbn);
+        this.isbn = isbn;
     }
 
+    public void setAutor(String autor) {
+        Validador.texto("Autor", autor);
+        this.autor = autor;
+    }
+
+    public void setTitulo(String titulo) {
+        Validador.texto("Titulo", titulo);
+        this.titulo = titulo;
+    }
+
+    @Override
+    public String toString() {
+        return "Livro{" +
+                "id=" + id +
+                ", titulo='" + titulo + '\'' +
+                ", autor='" + autor + '\'' +
+                ", isbn='" + isbn + '\'' +
+                ", quantidadeTotal=" + quantidadeTotal +
+                ", quantidadeDisponivel=" + quantidadeDisponivel +
+                '}';
+    }
 }
